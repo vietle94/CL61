@@ -1,11 +1,42 @@
 [build-system]
 requires = ["setuptools>=75", "wheel"]
 build-backend = "setuptools.build_meta"
+
 [project]
 name = "cl61"
 version = "0.1.0"
-description = "CL61 analysis"
+description = "Analysis of Vaisala CL61 ceilometer data"
+readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["numpy", "requests", "xarray", "pandas", "matplotlib", "netCDF4", "seaborn", "scipy", "PyWavelets"]
+dependencies = [
+    "bottleneck",  # xarray ffill (overlap function)
+    "dask",
+    "flox",  # groupby_bins on dask arrays (calibration reference)
+    "matplotlib",
+    "netCDF4",
+    "numpy",
+    "pandas",
+    "pillow",  # combined manuscript figures
+    "PyWavelets",
+    "requests",
+    "scipy",
+    "xarray",
+]
+
+[project.optional-dependencies]
+hitran = ["hitran-api"]
+dev = ["ruff"]
+
 [tool.setuptools.packages.find]
-where = ["src/"]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"cl61.fetch" = ["*.npy"]
+
+[tool.ruff]
+line-length = 88
+extend-exclude = ["scripts/exploratory"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B905"]  # long lines are left to the formatter; zip() over axes
