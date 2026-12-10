@@ -5,6 +5,29 @@ Hyytiälä, Kenttärova, Lindenberg): instrument status, background noise,
 temperature-dependent instrumental background, cloud and Rayleigh
 calibration, and corrected depolarisation products with uncertainties.
 
+## Reference
+
+This code produces the results of:
+
+Le, V., O'Connor, E. J., Filioglou, M., and Vakkari, V.: Operational
+performance of the Vaisala CL61 ceilometer for atmospheric profiling,
+Atmos. Meas. Tech., 19, 4923–4941,
+<https://doi.org/10.5194/amt-19-4923-2026>, 2026.
+
+```bibtex
+@article{le2026cl61,
+  author  = {Le, Viet and O'Connor, Ewan J. and Filioglou, Maria and Vakkari, Ville},
+  title   = {Operational performance of the {Vaisala} {CL61} ceilometer for atmospheric profiling},
+  journal = {Atmospheric Measurement Techniques},
+  volume  = {19},
+  number  = {14},
+  pages   = {4923--4941},
+  year    = {2026},
+  doi     = {10.5194/amt-19-4923-2026},
+  url     = {https://amt.copernicus.org/articles/19/4923/2026/}
+}
+```
+
 ## Installation
 
 ```bash
